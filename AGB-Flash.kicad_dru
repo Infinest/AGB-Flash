@@ -1,0 +1,106 @@
+(version 1)
+
+# JLCPCB rigid PCB rules for a 2-layer, 1 oz copper board.
+# Source basis: JLCPCB rigid PCB capabilities page, checked 2026-09-21.
+#
+# Important:
+# - Absolute fab minima are used for DRC.
+# - "opt" values are practical/preferred routing defaults where JLCPCB explicitly
+#   indicates smaller vias may incur extra cost.
+# - Gold-finger / edge-connector pads are explicitly allowed to reach the board edge.
+# - Blind/buried/microvias are disallowed because JLCPCB's standard rigid process
+#   supports through vias only.
+
+# --- General copper fabrication limits ---
+
+(rule "JLCPCB 2L: copper clearance >= 0.10 mm"
+    (constraint clearance (min 0.10mm))
+)
+
+(rule "JLCPCB 2L: track width >= 0.10 mm"
+    (constraint track_width (min 0.10mm) (opt 0.15mm))
+)
+
+# General routed-board-edge copper clearance.
+# The board-level minimum edge clearance in the template is intentionally 0,
+# because the GBA gold fingers must touch/intersect the routed board edge.
+(rule "JLCPCB 2L: copper to routed edge >= 0.20 mm"
+    (constraint edge_clearance (min 0.20mm))
+)
+
+# --- Via rules ---
+
+(rule "JLCPCB 2L: through-via style"
+    (condition "A.Type == 'Via' && A.Via_Type == 'Through'")
+    (constraint via_diameter (min 0.25mm) (opt 0.40mm))
+    (constraint hole_size (min 0.15mm) (opt 0.30mm))
+)
+
+(rule "JLCPCB 2L: no blind buried or microvias"
+    (condition "A.Type == 'Via' && A.Via_Type != 'Through'")
+    (constraint disallow via)
+)
+
+(rule "JLCPCB 2L: via hole-to-hole >= 0.20 mm"
+    (condition "A.Type == 'Via' && B.Type == 'Via'")
+    (constraint hole_to_hole (min 0.20mm))
+)
+
+(rule "JLCPCB 2L: via hole to track >= 0.20 mm"
+    (condition "A.Type == 'Via' && B.Type == 'Track'")
+    (constraint hole_clearance (min 0.20mm))
+)
+
+# --- Plated / mechanical holes ---
+
+# JLCPCB lists 0.45 mm edge-to-edge spacing for pad holes.
+# This rule is intentionally conservative for any pair involving a through-hole
+# or NPTH pad.
+(rule "JLCPCB 2L: pad hole-to-hole >= 0.45 mm"
+    (condition "(A.Type == 'Pad' && (A.Pad_Type == 'Through-hole' || A.Pad_Type == 'NPTH, mechanical')) || (B.Type == 'Pad' && (B.Pad_Type == 'Through-hole' || B.Pad_Type == 'NPTH, mechanical'))")
+    (constraint hole_to_hole (min 0.45mm))
+)
+
+(rule "JLCPCB 2L: PTH hole to track >= 0.28 mm"
+    (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type == 'Track'")
+    (constraint hole_clearance (min 0.28mm))
+)
+
+(rule "JLCPCB 2L: NPTH hole to copper >= 0.20 mm"
+    (condition "A.Type == 'Pad' && A.Pad_Type == 'NPTH, mechanical'")
+    (constraint hole_clearance (min 0.20mm))
+)
+
+# --- SMD / pad-specific spacing ---
+
+(rule "JLCPCB 2L: SMD pad-to-pad >= 0.15 mm"
+    (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Pad_Type == 'SMD' && B.Pad_Type == 'SMD' && A.Net != B.Net")
+    (constraint clearance (min 0.15mm))
+)
+
+# --- Silkscreen ---
+
+(rule "JLCPCB: silkscreen clearance >= 0.15 mm"
+    (constraint silk_clearance (min 0.15mm))
+)
+
+(rule "JLCPCB: front silkscreen text"
+    (layer "F.SilkS")
+    (constraint text_height (min 1.00mm))
+    (constraint text_thickness (min 0.15mm))
+)
+
+(rule "JLCPCB: back silkscreen text"
+    (layer "B.SilkS")
+    (constraint text_height (min 1.00mm))
+    (constraint text_thickness (min 0.15mm))
+)
+
+# --- Project-specific exception: GBA gold fingers ---
+# KiCad Pad_Type "Edge connector" corresponds to connector/contact pads.
+# These are intentionally allowed to meet/overlap the board edge.
+# This specific rule is intentionally LAST so it wins over the general edge rule.
+(rule "GBA edge connector pads may reach board edge"
+    (condition "A.Type == 'Pad' && A.Pad_Type == 'Edge connector'")
+    (constraint edge_clearance (min -2.00mm))
+)

@@ -8279,7 +8279,7 @@
 		(uuid "bad3c44a-d3a6-4b97-8d97-c8ce9ca92cb8")
 	)
 	(label "FA15"
-		(at 44.45 74.93 0)
+		(at 38.1 74.93 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9673,7 +9673,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.00mm:PinHeader_1x06_P2.00mm_Vertical"
+		(property "Footprint" "GBA:PinHeader_1x06_P2.54mm_Vertical"
 			(at 115.57 260.35 0)
 			(hide yes)
 			(show_name no)
@@ -10070,7 +10070,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7af2fb7c-242e-411d-94c1-2a84aeb52e56")
-		(property "Reference" "J1"
+		(property "Reference" "J2"
 			(at 332.74 195.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10222,7 +10222,7 @@
 		(instances
 			(project "AGB-Flash"
 				(path "/fa2caa11-2212-4de7-aa3f-5aa846ce6647"
-					(reference "J1")
+					(reference "J2")
 					(unit 1)
 				)
 			)
@@ -11433,7 +11433,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "de8e1f21-2099-4893-9ab5-602ecdc75c3a")
-		(property "Reference" "J2"
+		(property "Reference" "J1"
 			(at 318.77 40.64 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11671,7 +11671,7 @@
 		(instances
 			(project "AGB-Flash"
 				(path "/fa2caa11-2212-4de7-aa3f-5aa846ce6647"
-					(reference "J2")
+					(reference "J1")
 					(unit 1)
 				)
 			)
