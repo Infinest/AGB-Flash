@@ -10573,7 +10573,7 @@
 				)
 			)
 		)
-		(property "Value" "22uf"
+		(property "Value" "10uf"
 			(at 280.67 170.18 90)
 			(show_name no)
 			(do_not_autoplace no)
