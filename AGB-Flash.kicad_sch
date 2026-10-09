@@ -10821,7 +10821,7 @@
 	)
 	(global_label "~{CE_EEP32}"
 		(shape input)
-		(at 189.23 134.62 180)
+		(at 189.23 129.54 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10831,7 +10831,7 @@
 		)
 		(uuid "4e303300-090f-454f-9b89-3db6c94a280b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 176.8712 134.62 0)
+			(at 176.8712 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11613,7 +11613,7 @@
 	)
 	(global_label "~{CE_EEP16}"
 		(shape input)
-		(at 189.23 129.54 180)
+		(at 189.23 134.62 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -11623,7 +11623,7 @@
 		)
 		(uuid "e75990db-e8e0-4a76-ace1-537d1872a0db")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 176.8712 129.54 0)
+			(at 176.8712 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12987,7 +12987,7 @@
 				)
 			)
 		)
-		(property "Footprint" "GBA:CUS13TB"
+		(property "Footprint" "GBA:CUS13TB_NO_SW"
 			(at 218.44 221.92 0)
 			(hide yes)
 			(show_name no)

@@ -80,7 +80,28 @@
 
 # --- Silkscreen ---
 
-(rule "JLCPCB: silkscreen clearance >= 0.15 mm"
+# JLCPCB's 0.15 mm requirement applies to solder-mask openings, not to
+# solder-mask-covered copper, zones, tracks, courtyard, or fabrication layers.
+# Keep the checks side-specific so front silk is not compared with back-side
+# openings (and vice versa).
+(rule "JLCPCB: front silkscreen to front pad openings >= 0.15 mm"
+    (condition "A.Layer == 'F.Silkscreen' && B.Type == 'Pad' && (B.Layer == 'F.Cu' || B.Pad_Type == 'Through-hole')")
+    (constraint silk_clearance (min 0.15mm))
+)
+
+(rule "JLCPCB: back silkscreen to back pad openings >= 0.15 mm"
+    (condition "A.Layer == 'B.Silkscreen' && B.Type == 'Pad' && (B.Layer == 'B.Cu' || B.Pad_Type == 'Through-hole')")
+    (constraint silk_clearance (min 0.15mm))
+)
+
+# Explicit graphics/text on F.Mask or B.Mask also create mask openings.
+(rule "JLCPCB: front silkscreen to explicit front mask openings >= 0.15 mm"
+    (condition "A.Layer == 'F.Silkscreen' && B.Layer == 'F.Mask'")
+    (constraint silk_clearance (min 0.15mm))
+)
+
+(rule "JLCPCB: back silkscreen to explicit back mask openings >= 0.15 mm"
+    (condition "A.Layer == 'B.Silkscreen' && B.Layer == 'B.Mask'")
     (constraint silk_clearance (min 0.15mm))
 )
 
