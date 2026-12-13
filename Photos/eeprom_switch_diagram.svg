@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="650" viewBox="0 0 1720 650" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#c6d1de"/>
+    </marker>
+  </defs>
+  <style>
+    text { font: 15px Arial, sans-serif; fill: #e7edf5; text-anchor: middle; }
+    .heading { font-weight: 700; fill: #f5f7fb; }
+    .node { fill: #121926; stroke: #9cacc2; stroke-width: 1.4; }
+    .cluster { stroke-width: 1.3; }
+    .wires path { fill: none; stroke: #c6d1de; stroke-width: 1.45; marker-end: url(#arrow); }
+    .label { fill: #263248; }
+    .signal { font: 13px Consolas, monospace; }
+  </style>
+  <rect width="100%" height="100%" fill="#050b18"/>
+  <rect class="cluster" x="635" y="130" width="572" height="253" rx="5" fill="#191e31" stroke="#65a4a8"/>
+  <rect class="cluster" x="287" y="420" width="407" height="133" rx="5" fill="#21192c" stroke="#a680bd"/>
+  <text x="921" y="154" class="heading">EEP32 logic</text>
+  <text x="490" y="444" class="heading">EEP16 logic</text>
+  <g class="wires">
+    <path d="M215 344 L228 344 Q234 344 234 338 L234 97 Q234 91 240 91 L355 91"/>
+    <path d="M510 91 L1254 91 Q1260 91 1260 97 L1260 259 Q1260 265 1266 265 L1321 265"/>
+    <path d="M570 200 L655 200"/>
+    <path d="M570 279 H655"/>
+    <path d="M215 358 L243 358 Q249 358 249 352 L249 322 Q249 316 255 316 L655 316"/>
+    <path d="M810 204 L865 204 Q871 204 871 210 L871 265 Q871 271 877 271 L911 271"/>
+    <path d="M810 291 L911 291"/>
+    <path d="M215 372 L260.5 372 Q266 372 266 366.5 L266 366.5 Q266 361 271.5 361 L856 361 Q862 361 862 355 L862 318 Q862 312 868 312 L911 312"/>
+    <path d="M1061 291 L1080 291"/>
+    <path d="M1188 291 L1304 291"/>
+    <path d="M215 386 L245 386 Q251 386 251 392 L251 471 Q251 477 257 477 L306 477"/>
+    <path d="M215 554 L269 554 Q275 554 275 548 L275 509 Q275 503 281 503 L306 503"/>
+    <path d="M464 490 L496 490"/>
+    <path d="M674 490 L1274 490 Q1280 490 1280 484 L1280 323 Q1280 317 1286 317 L1321 317"/>
+    <path d="M1480 291 L1557 291"/>
+  </g>
+  <g>
+    <rect class="node" x="53" y="326" width="162" height="88"/>
+    <text x="134" y="356" class="heading">Cartridge /CS</text>
+    <text x="134" y="375">0 = selected</text>
+    <text x="134" y="394">1 = idle</text>
+    <rect class="node" x="53" y="530" width="162" height="89"/>
+    <text x="134" y="560.5" class="heading">Address bit A23</text>
+    <text x="134" y="579.5">0 = lower 16 MiB</text>
+    <text x="134" y="598.5">1 = upper 16 MiB</text>
+    <rect class="node" x="355" y="61" width="155" height="60"/>
+    <text x="432.5" y="86.5" class="heading">RAW32</text>
+    <text x="432.5" y="105.5">/CS passes through</text>
+    <rect class="node" x="415" y="173" width="155" height="54"/>
+    <text x="492.5" y="195.5" class="heading">Address bits</text>
+    <text x="492.5" y="214.5">A16–A23</text>
+    <rect class="node" x="415" y="252" width="155" height="54"/>
+    <text x="492.5" y="274.5" class="heading">Address bits</text>
+    <text x="492.5" y="293.5">A7–A15</text>
+    <rect class="node" x="655" y="169" width="155" height="70"/>
+    <text x="732.5" y="190" class="heading">U5 · 8-input NAND</text>
+    <text x="732.5" y="209">Output low when</text>
+    <text x="732.5" y="228">A16–A23 are all 1</text>
+    <rect class="node" x="655" y="254" width="155" height="75"/>
+    <text x="732.5" y="277.5" class="heading">U2 · FPGA pin 37</text>
+    <text x="732.5" y="296.5">/CS OR</text>
+    <text x="732.5" y="315.5">(A7–A15 are all 1)</text>
+    <rect class="node" x="911" y="250" width="150" height="82"/>
+    <text x="986" y="277" class="heading">U3 · 2-to-1 MUX</text>
+    <text x="986" y="296">Selects /CS or</text>
+    <text x="986" y="315">LOW_OR_IDLE</text>
+    <rect class="node" x="1080" y="250" width="108" height="82"/>
+    <text x="1134" y="277" class="heading">ROM disabled</text>
+    <text x="1134" y="296">in the final</text>
+    <text x="1134" y="315">256 bytes</text>
+    <rect class="node" x="306" y="460" width="158" height="61"/>
+    <text x="385" y="486" class="heading">U4 · OR gate</text>
+    <text x="385" y="505">/CS OR A23</text>
+    <rect class="node" x="496" y="460" width="178" height="61"/>
+    <text x="585" y="486" class="heading">ROM disabled in</text>
+    <text x="585" y="505">the upper 16 MiB</text>
+    <polygon class="node" points="1304,291 1338,239 1446,239 1480,291 1446,343 1338,343"/>
+    <text x="1392" y="287" class="heading">S1 · Slide switch</text>
+    <text x="1392" y="306">Selects one mode</text>
+    <rect class="node" x="1557" y="250" width="139" height="82"/>
+    <text x="1626.5" y="277" class="heading">U1 · ROM CE#</text>
+    <text x="1626.5" y="296">0 = selected</text>
+    <text x="1626.5" y="315">1 = disabled</text>
+  </g>
+  <g>
+    <rect class="label" x="853" y="80" width="56" height="22" rx="3"/>
+    <text x="881" y="96" class="signal">RAW32</text>
+    <rect class="label" x="816" y="193" width="54" height="22" rx="3"/>
+    <text x="843" y="209" class="signal">/UPPER</text>
+    <rect class="label" x="813.5" y="280" width="93" height="22" rx="3"/>
+    <text x="860" y="296" class="signal">LOW_OR_IDLE</text>
+    <rect class="label" x="489" y="350" width="72" height="22" rx="3"/>
+    <text x="525" y="366" class="signal">Raw /CS</text>
+    <rect class="label" x="1219" y="280" width="58" height="22" rx="3"/>
+    <text x="1248" y="296" class="signal">EEP32</text>
+    <rect class="label" x="912" y="479" width="58" height="22" rx="3"/>
+    <text x="941" y="495" class="signal">EEP16</text>
+    <rect class="label" x="1485" y="280" width="66" height="22" rx="3"/>
+    <text x="1518" y="296" class="signal">/CE_ROM</text>
+  </g>
+</svg>
