@@ -15,7 +15,7 @@ Upload [AGB-Flash.zip](Gerbers/AGB-Flash.zip) to JLCPCB and use these settings f
 | Surface finish | ENIG |
 | Gold fingers | Yes |
 
-The PCB is too small for JLCPCB to bevel, so I've always added a light bevel myself with sandpaper. Be careful not to damage any of the contacts when doing this. A custom panel might make factory beveling possible, but I haven't tried it.
+The PCB is too small for JLCPCB to bevel, so I've always added a light bevel myself with fine sandpaper. Be careful not to damage any of the contacts when doing this. A custom panel might make factory beveling possible, but I haven't tried it.
 
 ## Assembly
 
